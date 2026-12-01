@@ -6,13 +6,13 @@ require_once __DIR__ . '/../fpdf/fpdf.php';
 // ============================================
 
 $name = 'John Kenneth Araojo';
-$title = 'Developer & IT Support Specialist';
-$tagline = 'Computer Science Graduate | Web Developer | QA Enthusiast';
+$title = 'Junior Web Developer | IT Support Intern';
+$tagline = 'Computer Science Graduate | Junior Web Developer';
 
 $email = 'johnkennetho.araojo@gmail.com';
 $phone = '09455130807';
 $location = 'Muntinlupa City, Metro Manila, Philippines';
-$about = 'Computer Science graduate with hands-on experience in full-stack web development, database management, software testing, and IT support. Proven ability to build responsive applications with React, Laravel, PHP, and MySQL while delivering reliable technical support and collaborating effectively across teams. Motivated to contribute clean code, user-focused solutions, and continuous improvement in fast-paced environments.';
+$about = 'Computer Science graduate with internship experience in IT support and web development. Builds database-backed applications with PHP, Laravel, and MySQL, and develops responsive interfaces with JavaScript and React. Interested in junior web development roles and careful software testing.';
 
 $education = [
     [
@@ -25,7 +25,7 @@ $education = [
 $experience = [
     [
         'role' => 'Developer & IT Support Intern',
-        'company' => 'Company Name',
+        'company' => 'Manila Tytana Colleges',
         'dates' => '2026',
         'bullets' => [
             'Provided tier-1/2 technical support and resolved hardware, software, and network issues for end users.',
@@ -34,59 +34,40 @@ $experience = [
             'Supported deployment, testing, and user onboarding to enhance overall operational efficiency.',
         ],
     ],
-    [
-        'role' => 'Web Development Projects',
-        'company' => 'Academic & Personal',
-        'dates' => '2022 - 2026',
-        'bullets' => [
-            'Designed and built full-stack web systems including inventory, event, and help desk platforms.',
-            'Implemented responsive UI, RESTful integrations, and database-driven features with Laravel and React.',
-            'Applied QA practices including functional testing, validation workflows, and issue tracking.',
-        ],
-    ],
 ];
 
 $projects = [
     [
-        'title' => 'Sentiment Analysis System',
-        'tags' => ['Python', 'TensorFlow', 'Keras', 'AI/ML'],
-        'desc' => 'Built an AI-powered sentiment analysis pipeline using the GoEmotions dataset with model training, evaluation, and text classification output.',
-    ],
-    [
-        'title' => 'Help Desk Management System',
-        'tags' => ['PHP', 'Laravel', 'Blade', 'MySQL'],
-        'desc' => 'Developed a ticket-based IT support platform with role-based access, status tracking, and admin dashboards for issue resolution.',
-    ],
-    [
-        'title' => 'Event Management System',
-        'tags' => ['Laravel', 'MySQL', 'PHP'],
-        'desc' => 'Created a centralized event scheduling platform with participant management, event tracking, and reporting features.',
-    ],
-    [
         'title' => 'Stock Management System',
         'tags' => ['PHP', 'Laravel', 'Blade', 'MySQL'],
-        'desc' => 'Engineered an inventory solution for stock monitoring, product movement logs, and automated low-stock alerts with reporting.',
+        'desc' => 'Built a Laravel inventory application to track stock levels and product movements and surface low-stock items.',
+    ],
+    [
+        'title' => 'Sentiment Analysis System',
+        'tags' => ['Python', 'TensorFlow', 'Keras', 'AI/ML'],
+        'desc' => 'Trained and evaluated a text classification model with the GoEmotions dataset to analyze sentiment in user supplied text.',
     ],
     [
         'title' => 'Unity 2D Game',
         'tags' => ['Unity', 'C#', 'Game Dev'],
-        'desc' => 'Designed and programmed a 2D game with player mechanics, collision handling, scoring systems, and polished UI flow.',
+        'desc' => 'Implemented player movement, collision handling, and scoring in a 2D game using Unity and C#.',
+    ],
+    [
+        'title' => 'Help Desk Management System',
+        'tags' => ['PHP', 'Laravel', 'Blade', 'MySQL'],
+        'desc' => 'Built a Laravel help desk application for submitting and tracking IT support tickets, with administrator tools to assign and manage requests.',
+    ],
+    [
+        'title' => 'Event Management System',
+        'tags' => ['Laravel', 'MySQL', 'PHP'],
+        'desc' => 'Created a Laravel event management application to organize event details, schedules, and participant information.',
     ],
 ];
 
 $skillGroups = [
-    'Frontend' => ['HTML', 'CSS', 'JavaScript', 'React', 'Vite', 'Responsive Design', 'Figma'],
-    'Backend & Data' => ['PHP', 'Laravel', 'Node.js', 'MySQL', 'SQL', 'REST APIs'],
-    'Languages' => ['JavaScript', 'PHP', 'Python', 'Java', 'C#', 'SQL'],
-    'Tools & QA' => ['Git', 'Software Testing', 'Quality Assurance', 'Mobile Development'],
-];
-
-$learning = ['Firebase', 'React Native', 'Advanced Backend APIs'];
-
-$qualities = [
-    'Problem Solving', 'Analytical Thinking', 'Team Collaboration',
-    'Adaptability', 'Attention to Detail', 'Communication',
-    'Continuous Learning', 'Time Management',
+    'Frontend' => ['HTML', 'CSS', 'JavaScript', 'React', 'Responsive Design'],
+    'Backend & Data' => ['PHP', 'Laravel', 'MySQL', 'SQL', 'REST APIs'],
+    'Testing & Tools' => ['Functional Testing', 'Input Validation', 'Git'],
 ];
 
 $certifications = [
@@ -95,8 +76,6 @@ $certifications = [
     ['name' => 'Cybersecurity Certification', 'issuer' => 'Certiport'],
     ['name' => 'Networking Certification', 'issuer' => 'Certiport'],
 ];
-
-$photoPath = __DIR__ . '/../src/assets/hero-image.png';
 
 // ============================================
 // DESIGN TOKENS
@@ -328,32 +307,6 @@ function drawCertRow($pdf, $x, $y, $cert, $width, $C)
     return $pdf->GetY() + 2.5;
 }
 
-function prepareCircularPhoto($sourcePath, $outputPath, $innerSize = 400)
-{
-    if (!file_exists($sourcePath)) {
-        return false;
-    }
-
-    $script = __DIR__ . '/../scripts/prepare_circular_photo.py';
-    if (!file_exists($script)) {
-        return false;
-    }
-
-    $python = stripos(PHP_OS, 'WIN') === 0 ? 'python' : 'python3';
-    $command = sprintf(
-        '%s %s %s %s %d',
-        $python,
-        escapeshellarg($script),
-        escapeshellarg($sourcePath),
-        escapeshellarg($outputPath),
-        $innerSize
-    );
-
-    exec($command, $output, $code);
-
-    return $code === 0 && file_exists($outputPath);
-}
-
 // ============================================
 // BUILD PDF
 // ============================================
@@ -367,21 +320,6 @@ drawSidebarBackground($pdf, $sidebarW, $pageH, $C);
 
 // --- Sidebar: photo & identity ---
 $photoY = 14;
-if (file_exists($photoPath)) {
-    $photoSize = 40;
-    $photoX = ($sidebarW - $photoSize) / 2 + 1.5;
-    $circularPhotoPath = __DIR__ . '/../src/assets/hero-image-circle.png';
-
-    if (prepareCircularPhoto($photoPath, $circularPhotoPath)) {
-        $pdf->Image($circularPhotoPath, $photoX, $photoY, $photoSize, $photoSize);
-    } else {
-        $pdf->Image($photoPath, $photoX, $photoY, $photoSize, $photoSize);
-    }
-
-    $photoY += $photoSize + 8;
-} else {
-    $photoY = 20;
-}
 
 $pdf->SetXY($sidebarPad, $photoY);
 setText($pdf, $C['white']);
@@ -400,26 +338,17 @@ $sy = $photoY + 16;
 $sw = $sidebarW - ($sidebarPad * 2);
 
 $sy = drawSidebarTitle($pdf, $sidebarPad, $sy, 'Contact', $sw, $C);
+$github = 'https://github.com/yuihanabi';
+$portfolio = 'https://yuihanabi.github.io/Personal_Portfolio_Site/';
 $sy = drawSidebarLabelValue($pdf, $sidebarPad, $sy, 'Phone', $phone, $sw, $C);
 $sy = drawSidebarLabelValue($pdf, $sidebarPad, $sy, 'Email', $email, $sw, $C);
 $sy = drawSidebarLabelValue($pdf, $sidebarPad, $sy, 'Location', $location, $sw, $C);
-$sy += 2;
-
-$sy = drawSidebarTitle($pdf, $sidebarPad, $sy, 'Education', $sw, $C);
-foreach ($education as $edu) {
-    $sy = drawSidebarText($pdf, $sidebarPad, $sy, $edu['school'] . "\n" . $edu['degree'] . "\n" . $edu['dates'], $sw, $C, 8);
-}
-$sy += 2;
-
-$sy = drawSidebarTitle($pdf, $sidebarPad, $sy, 'Core Skills', $sw, $C);
-$coreSkills = array_slice($skillGroups['Frontend'], 0, 4);
-$coreSkills = array_merge($coreSkills, array_slice($skillGroups['Backend & Data'], 0, 3));
-$sy = drawSidebarText($pdf, $sidebarPad, $sy, implode("\n", array_map(fn($s) => '- ' . $s, $coreSkills)), $sw, $C, 7.8);
-$sy += 2;
-
-$sy = drawSidebarTitle($pdf, $sidebarPad, $sy, 'Strengths', $sw, $C);
-drawSidebarText($pdf, $sidebarPad, $sy, implode("\n", array_map(fn($q) => '- ' . $q, array_slice($qualities, 0, 6))), $sw, $C, 7.8);
-
+$githubY = $sy;
+$sy = drawSidebarLabelValue($pdf, $sidebarPad, $sy, 'GitHub', 'github.com/yuihanabi', $sw, $C);
+$pdf->Link($sidebarPad, $githubY + 3.5, $sw, 4, $github);
+$portfolioY = $sy;
+$sy = drawSidebarLabelValue($pdf, $sidebarPad, $sy, 'Portfolio', 'yuihanabi.github.io/Personal_Portfolio_Site', $sw, $C);
+$pdf->Link($sidebarPad, $portfolioY + 3.5, $sw, 8, $portfolio);
 // --- Main column header ---
 $my = 16;
 setText($pdf, $C['ink']);
@@ -504,11 +433,7 @@ foreach (array_slice($projects, 3) as $project) {
 $colW = 88;
 $leftColX = $p2x;
 $rightColX = $p2x + $colW + 6;
-$lowerY = max($p2y + 4, 168);
-
-if ($lowerY > 230) {
-    $lowerY = 168;
-}
+$lowerY = min($p2y + 8, 214);
 
 $certY = drawMainSection($pdf, $leftColX, $lowerY, 'Certifications', $colW, $C);
 foreach ($certifications as $cert) {
@@ -520,23 +445,18 @@ foreach ($skillGroups as $label => $items) {
     $skillY = drawSkillGroup($pdf, $rightColX, $skillY, $label, $items, $colW, $C);
 }
 
-$skillY = drawSkillGroup($pdf, $rightColX, $skillY + 2, 'Currently Learning', $learning, $colW, $C);
-
-// Strengths bar at bottom
-$barY = 268;
-setFill($pdf, $C['paper']);
-setDraw($pdf, $C['line'], 0.2);
-$pdf->Rect($p2x, $barY, $p2w, 16, 'DF');
-
-$pdf->SetXY($p2x + 4, $barY + 3);
-setText($pdf, $C['ink']);
-$pdf->SetFont('Helvetica', 'B', 8);
-$pdf->Cell(28, 4, 'STRENGTHS', 0, 0);
-
-$pdf->SetXY($p2x + 34, $barY + 3);
-setText($pdf, $C['body']);
-$pdf->SetFont('Helvetica', '', 8);
-$pdf->MultiCell($p2w - 38, 4, implode('  |  ', $qualities), 0, 'L');
+$educationY = drawMainSection($pdf, $p2x, max($certY, $skillY) + 4, 'Education', $p2w, $C);
+foreach ($education as $edu) {
+    $educationY = drawBodyText(
+        $pdf,
+        $p2x,
+        $educationY,
+        $edu['school'] . ' | ' . $edu['degree'] . ' | ' . $edu['dates'],
+        $p2w,
+        $C,
+        9.3
+    );
+}
 
 setDraw($pdf, $C['line'], 0.15);
 $pdf->Line(14, 285, 196, 285);
